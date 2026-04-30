@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kulup Hesabim | EventApp</title>
+  <link rel="stylesheet" href="css/club-account.css">
+</head>
+<body data-i18n-page-title="page.clubAccount.title">
+  <header class="account-navbar">
+    <div class="brand-area">
+      <div class="logo">EventApp</div>
+      <p id="accountIdentity" class="account-identity" data-i18n="clubAccount.identityLoading">Kulup bilgileri yukleniyor...</p>
+    </div>
+    <div class="header-actions">
+      <div class="language-switch">
+        <button
+          id="languageToggle"
+          class="language-toggle"
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          data-i18n-aria-label="nav.languageMenuAria"
+        >
+          <svg class="language-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 0c2.5 2.7 4 6.2 4.2 10-.2 3.8-1.7 7.3-4.2 10m0-20C9.5 4.7 8 8.2 7.8 12c.2 3.8 1.7 7.3 4.2 10m-9-10h18M4.8 7h14.4M4.8 17h14.4"></path>
+          </svg>
+          <span id="languageCurrentLabel" class="language-current">TR</span>
+        </button>
+        <div
+          id="languageDropdown"
+          class="language-dropdown"
+          role="listbox"
+          aria-label="Language list"
+          data-i18n-aria-label="nav.languageListAria"
+        >
+          <button class="language-option" type="button" role="option" data-language="tr" data-i18n="language.tr">Turkce</button>
+          <button class="language-option" type="button" role="option" data-language="en" data-i18n="language.en">English</button>
+        </div>
+      </div>
+      <a class="panel-link" href="club-dashboard.html" data-i18n="common.backToPanel">Panele Don</a>
+    </div>
+  </header>
+
+  <main class="account-main">
+    <section class="account-card">
+      <div class="card-head">
+        <div>
+          <h1 data-i18n="clubAccount.title">Hesabim</h1>
+          <p data-i18n="clubAccount.subtitle">Kulup bilgilerini buradan goruntuleyebilir ve istedigin zaman guncelleyebilirsin.</p>
+        </div>
+        <button id="editClubAccount" class="edit-button" type="button" data-i18n="clubAccount.edit">Bilgileri Duzenle</button>
+      </div>
+
+      <form id="clubAccountForm" class="account-form" novalidate>
+        <label data-i18n="form.founderFirstName">Kurucu Isim
+          <input id="firstName" name="firstName" type="text" required>
+        </label>
+
+        <label data-i18n="form.founderLastName">Kurucu Soyisim
+          <input id="lastName" name="lastName" type="text" required>
+        </label>
+
+        <label data-i18n="form.phone">Telefon Numarasi
+          <input id="phone" name="phone" type="tel" required>
+        </label>
+
+        <label data-i18n="form.city">Sehir
+          <input id="city" name="city" type="text" autocomplete="off" required>
+        </label>
+
+        <label data-i18n="form.university">Universite
+          <input id="university" name="university" type="text" autocomplete="off" required>
+        </label>
+
+        <label data-i18n="form.clubName">Kulup Ismi
+          <input id="clubName" name="clubName" type="text" required>
+        </label>
+
+        <label data-i18n="form.clubField">Kulup Alani
+          <input id="clubField" name="clubField" type="text" autocomplete="off" required>
+        </label>
+
+        <label class="span-2" data-i18n="form.clubPurpose">Kulup Amaci
+          <textarea id="clubPurpose" name="clubPurpose" rows="3" required></textarea>
+        </label>
+
+        <label class="span-2" data-i18n="form.clubContents">Kulup Icerikleri
+          <textarea id="clubContents" name="clubContents" rows="3" required></textarea>
+        </label>
+
+        <div class="form-actions span-2">
+          <button id="cancelClubEdit" type="button" class="ghost-button" hidden data-i18n="common.cancel">Iptal</button>
+          <button id="saveClubAccount" type="submit" class="save-button" hidden data-i18n="common.save">Kaydet</button>
+        </div>
+      </form>
+
+      <p id="accountFeedback" class="feedback" hidden></p>
+    </section>
+  </main>
+
+  <script type="module" src="js/modules/i18n/boot.js"></script>
+  <script type="module" src="js/pages/club-account.js"></script>
+</body>
+</html>
+

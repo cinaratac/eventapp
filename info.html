@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ogrenci Bilgi Formu | EventApp</title>
+  <link rel="stylesheet" href="css/info.css">
+</head>
+<body data-i18n-page-title="page.studentInfo.title">
+  <div class="info-overlay">
+    <div class="info-modal">
+      <h1 data-i18n="studentInfo.title">Ogrenci Bilgilerini Tamamla</h1>
+      <p class="subtitle" data-i18n="studentInfo.subtitle">Etkinliklere kayit ve kulup katilimi icin bilgilerini bir kez tamamlaman yeterli.</p>
+      <p class="signed-email"><span data-i18n="common.signedInAccount">Giris yapan hesap:</span> <strong id="signedUserEmail" data-i18n="common.loading">Yukleniyor...</strong></p>
+
+      <form id="studentInfoForm" class="info-form" novalidate>
+        <label data-i18n="form.firstName">Isim
+          <input id="firstName" name="firstName" type="text" placeholder="Ornek: Ahmet" data-i18n-placeholder="placeholder.firstNameExample" required>
+        </label>
+
+        <label data-i18n="form.lastName">Soyisim
+          <input id="lastName" name="lastName" type="text" placeholder="Ornek: Yilmaz" data-i18n-placeholder="placeholder.lastNameExample" required>
+        </label>
+
+        <label data-i18n="form.phone">Telefon Numarasi
+          <input id="phone" name="phone" type="tel" placeholder="05XXXXXXXXX" data-i18n-placeholder="placeholder.phone" required>
+        </label>
+
+        <label data-i18n="form.city">Sehir
+          <input id="city" name="city" type="text" placeholder="81 ilden sehir secin" data-i18n-placeholder="placeholder.citySelect" autocomplete="off" required>
+        </label>
+
+        <label data-i18n="form.university">Universite
+          <input id="university" name="university" type="text" placeholder="Once sehir secin" data-i18n-placeholder="placeholder.universitySelectCityFirst" autocomplete="off" required>
+        </label>
+
+        <label data-i18n="form.district">Ilce
+          <input id="district" name="district" type="text" placeholder="Ornek: Kadikoy" data-i18n-placeholder="placeholder.districtExample" required>
+        </label>
+
+        <label data-i18n="form.department">Bolum
+          <input id="department" name="department" type="text" placeholder="Ornek: Bilgisayar Muhendisligi" data-i18n-placeholder="placeholder.departmentExample" required>
+        </label>
+
+        <label data-i18n="form.classYear">Sinif
+          <input id="classYear" name="classYear" type="text" placeholder="Ornek: 2. sinif" data-i18n-placeholder="placeholder.classYearExample" required>
+        </label>
+
+        <label data-i18n="form.password">Sifre
+          <input id="password" name="password" type="password" placeholder="En az 6 karakter" data-i18n-placeholder="placeholder.passwordSet" minlength="6" required>
+        </label>
+
+        <label data-i18n="form.passwordConfirm">Sifre Tekrar
+          <input id="passwordConfirm" name="passwordConfirm" type="password" placeholder="Sifreni tekrar yaz" data-i18n-placeholder="placeholder.passwordConfirm" minlength="6" required>
+        </label>
+
+        <button id="saveStudentInfo" type="submit" data-i18n="common.saveInfo">Bilgileri Kaydet</button>
+      </form>
+
+      <p id="saveFeedback" class="feedback" hidden></p>
+    </div>
+  </div>
+
+  <script type="module" src="js/modules/i18n/boot.js"></script>
+  <script type="module" src="js/pages/info.js"></script>
+</body>
+</html>
+

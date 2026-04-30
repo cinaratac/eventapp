@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeni Etkinlik | EventApp</title>
+  <link rel="stylesheet" href="css/club-create-event.css">
+</head>
+<body data-i18n-page-title="page.clubCreateEvent.title">
+  <header class="event-navbar">
+    <div class="brand-area">
+      <div class="logo">EventApp</div>
+      <p id="clubIdentity" class="identity-line" data-i18n="clubCreateEvent.identityLoading">Kulup hesabi yukleniyor...</p>
+    </div>
+    <a href="club-dashboard.html" class="back-link" data-i18n="common.backToPanel">Panele Don</a>
+  </header>
+
+  <main class="event-main">
+    <section class="event-card">
+      <h1 data-i18n="clubCreateEvent.title">Yeni Etkinlik Olustur</h1>
+      <p class="subtitle" data-i18n="clubCreateEvent.subtitle">Etkinlik bilgilerini doldur, hemen yayinlayalim.</p>
+
+      <form id="createEventForm" class="event-form" novalidate>
+        <label data-i18n="form.eventTitle">Etkinlik Adi
+          <input id="eventTitle" name="eventTitle" type="text" placeholder="Ornek: AI Kariyer Bulusmasi" data-i18n-placeholder="placeholder.eventTitleExample" required>
+        </label>
+
+        <label class="span-2" data-i18n="form.description">Aciklama
+          <textarea id="eventDescription" name="eventDescription" rows="3" placeholder="Etkinlikte neler var?" data-i18n-placeholder="placeholder.eventDescriptionExample" required></textarea>
+        </label>
+
+        <label class="span-2" data-i18n="form.purpose">Amac
+          <textarea id="eventPurpose" name="eventPurpose" rows="3" placeholder="Bu etkinligin temel hedefi nedir?" data-i18n-placeholder="placeholder.eventPurposeExample" required></textarea>
+        </label>
+
+        <label data-i18n="form.feeInfo">Ucret Bilgisi
+          <select id="eventFeeType" name="eventFeeType" required>
+            <option value="free" data-i18n="option.free">Ucretsiz</option>
+            <option value="paid" data-i18n="option.paid">Ucretli</option>
+          </select>
+          <input id="eventFeeAmount" name="eventFeeAmount" type="number" min="1" step="1" placeholder="Ucret tutari (TL)" data-i18n-placeholder="placeholder.feeAmount" hidden>
+        </label>
+
+        <label data-i18n="form.quota">Kota
+          <input id="eventQuota" name="eventQuota" type="number" min="1" step="1" placeholder="Ornek: 120" data-i18n-placeholder="placeholder.quotaExample" required>
+        </label>
+
+        <label data-i18n="form.applicationDeadline">Son Basvuru Tarihi
+          <input id="eventDeadline" name="eventDeadline" type="date" required>
+        </label>
+
+        <label data-i18n="form.eventImageFile">Etkinlik Gorseli (Dosya)
+          <input id="eventImageFile" name="eventImageFile" type="file" accept="image/*">
+        </label>
+
+        <label data-i18n="form.eventImageUrl">Etkinlik Gorseli (URL)
+          <input id="eventImageUrl" name="eventImageUrl" type="url" placeholder="https://..." data-i18n-placeholder="placeholder.url">
+        </label>
+
+        <label data-i18n="form.targetAudience">Hedef Kitle
+          <select id="targetScope" name="targetScope" required>
+            <option value="public" data-i18n="option.scopePublic">Herkese Acik</option>
+            <option value="university" data-i18n="option.scopeUniversity">Universiteye Ozel</option>
+            <option value="department" data-i18n="option.scopeDepartmentUniversity">Bolum + Universiteye Ozel</option>
+          </select>
+        </label>
+
+        <label id="targetUniversityWrap" data-i18n="form.targetUniversity">Hedef Universite
+          <input id="targetUniversity" name="targetUniversity" type="text" autocomplete="off" placeholder="Universite secin" data-i18n-placeholder="placeholder.selectUniversity">
+        </label>
+
+        <label id="targetDepartmentWrap" data-i18n="form.targetDepartment">Hedef Bolum
+          <input id="targetDepartment" name="targetDepartment" type="text" autocomplete="off" placeholder="Bolum secin" data-i18n-placeholder="placeholder.selectDepartment">
+        </label>
+
+        <label class="span-2" data-i18n="form.targetSector">Hedef Sektor / Alan
+          <input id="targetSector" name="targetSector" type="text" placeholder="Ornek: Yazilim, Girisimcilik, Veri Bilimi" data-i18n-placeholder="placeholder.targetSectorExample" required>
+        </label>
+
+        <img id="eventImagePreview" class="image-preview span-2" alt="Etkinlik gorsel onizleme" hidden>
+
+        <button id="saveEventButton" type="submit" class="save-button" data-i18n="clubCreateEvent.createButton">Etkinligi Olustur</button>
+      </form>
+
+      <p id="eventFeedback" class="feedback" hidden></p>
+    </section>
+  </main>
+
+  <script type="module" src="js/modules/i18n/boot.js"></script>
+  <script type="module" src="js/pages/club-create-event.js"></script>
+</body>
+</html>
+

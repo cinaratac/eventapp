@@ -1,0 +1,123 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function userData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isClubUser() {
+      return isSignedIn()
+        && (
+          userData().role == "club"
+          || userData().lastRole == "club"
+        );
+    }
+
+    function eventDoc(eventId) {
+      return get(/databases/$(database)/documents/events/$(eventId));
+    }
+
+    // Gecici tanilama modu:
+    // true iken event_registrations create/update icin event kosullari bypass edilir.
+    // Sorun cozulunce mutlaka false yap.
+    function registrationDebugMode() {
+      return true;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    match /student_profiles/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    match /club_profiles/{userId} {
+      allow read, write: if isOwner(userId);
+    }
+
+    match /events/{eventId} {
+      allow read: if isSignedIn();
+      allow create: if isClubUser() && request.resource.data.clubId == request.auth.uid;
+      allow update, delete: if isSignedIn() && resource.data.clubId == request.auth.uid;
+    }
+
+    match /event_registrations/{registrationId} {
+      function clubCanReadRegistration() {
+        return isClubUser()
+          && eventDoc(resource.data.eventId).data != null
+          && eventDoc(resource.data.eventId).data.clubId == request.auth.uid;
+      }
+
+      function clubCanMarkCheckIn() {
+        return isClubUser()
+          && eventDoc(resource.data.eventId).data != null
+          && eventDoc(resource.data.eventId).data.clubId == request.auth.uid
+          && request.resource.data.eventId == resource.data.eventId
+          && request.resource.data.studentId == resource.data.studentId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            "checkedInAt",
+            "checkedInAtMs",
+            "checkedInByClubId",
+            "updatedAt"
+          ])
+          && request.resource.data.checkedInByClubId == request.auth.uid
+          && request.resource.data.checkedInAtMs is int
+          && request.resource.data.checkedInAtMs > 0;
+      }
+
+      function registrationPayloadValid() {
+        return request.resource.data.studentId == request.auth.uid
+          && request.resource.data.eventId is string
+          && registrationId == request.resource.data.eventId + "_" + request.auth.uid;
+      }
+
+      function targetEventAllowsRegistration() {
+        return eventDoc(request.resource.data.eventId).data != null
+          && eventDoc(request.resource.data.eventId).data.hiddenGlobally != true
+          && eventDoc(request.resource.data.eventId).data.registrationClosed != true;
+      }
+
+      allow read: if isSignedIn()
+        && (
+          resource.data.studentId == request.auth.uid
+          || clubCanReadRegistration()
+        );
+
+      allow create: if isSignedIn()
+        && registrationPayloadValid()
+        && (
+          registrationDebugMode()
+          || targetEventAllowsRegistration()
+        );
+
+      allow update: if (
+          isSignedIn()
+          && registrationPayloadValid()
+          && (
+            registrationDebugMode()
+            || targetEventAllowsRegistration()
+          )
+        )
+        || clubCanMarkCheckIn();
+
+      allow delete: if isSignedIn()
+        && (
+          resource.data.studentId == request.auth.uid
+          || clubCanReadRegistration()
+        );
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

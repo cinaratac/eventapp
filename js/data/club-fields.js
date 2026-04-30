@@ -1,0 +1,20 @@
+export const CLUB_FIELDS = Object.freeze([
+  "Muhendislik ve Mimarlik",
+  "Tip ve Saglik Bilimleri",
+  "Dis Hekimligi",
+  "Eczacilik",
+  "Hukuk",
+  "Iktisadi ve Idari Bilimler",
+  "Isletme",
+  "Egitim",
+  "Fen-Edebiyat",
+  "Iletisim",
+  "Guzel Sanatlar ve Tasarim",
+  "Ilahiyat",
+  "Spor Bilimleri",
+  "Tarim ve Ziraat",
+  "Veterinerlik",
+  "Turizm",
+  "Havacilik ve Uzay",
+  "Denizcilik"
+]);

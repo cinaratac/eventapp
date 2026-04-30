@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ogrenci Paneli | EventApp</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body data-i18n-page-title="page.dashboard.title">
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <header class="navbar">
+    <div class="brand-area">
+      <div class="logo">EventApp</div>
+      <p id="welcomeText" class="welcome-line">Merhaba Kullanici</p>
+    </div>
+
+    <div class="profile-area">
+      <div class="language-switch">
+        <button
+          id="languageToggle"
+          class="language-toggle"
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          data-i18n-aria-label="nav.languageMenuAria"
+        >
+          <svg class="language-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 0c2.5 2.7 4 6.2 4.2 10-.2 3.8-1.7 7.3-4.2 10m0-20C9.5 4.7 8 8.2 7.8 12c.2 3.8 1.7 7.3 4.2 10m-9-10h18M4.8 7h14.4M4.8 17h14.4"></path>
+          </svg>
+          <span id="languageCurrentLabel" class="language-current">TR</span>
+        </button>
+        <div
+          id="languageDropdown"
+          class="language-dropdown"
+          role="listbox"
+          aria-label="Language list"
+          data-i18n-aria-label="nav.languageListAria"
+        >
+          <button class="language-option" type="button" role="option" data-language="tr" data-i18n="language.tr">Turkce</button>
+          <button class="language-option" type="button" role="option" data-language="en" data-i18n="language.en">English</button>
+        </div>
+      </div>
+      <button id="profileToggle" class="profile-toggle" type="button" aria-expanded="false" aria-controls="profileDrawer" aria-label="Profil menusu" data-i18n-aria-label="dashboard.profileMenuAria">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <aside id="profileDrawer" class="profile-drawer" aria-hidden="true">
+    <h3 data-i18n="dashboard.drawer.title">Ogrenci Menusu</h3>
+    <a href="student-account.html" class="drawer-link" data-i18n="dashboard.drawer.account">Hesabim</a>
+    <a href="dashboard.html" class="drawer-link" data-i18n="dashboard.drawer.events">Etkinliklerim</a>
+    <a href="student-appointments.html" class="drawer-link" data-i18n="dashboard.drawer.appointments">Randevularim</a>
+    <button id="logoutButton" class="logout-button" type="button" data-i18n="dashboard.drawer.logout">Cikis Yap</button>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <h1 class="animated-text wave-float" data-i18n="dashboard.hero.title">Senin Icin Etkinlikler</h1>
+      <p class="animated-text wave-float delay" data-i18n="dashboard.hero.subtitle">Sehrinde ve universite cevrende katilabilecegin yaklasan etkinlikler.</p>
+    </section>
+
+    <section class="events-section">
+      <div id="eventsGrid" class="events-grid"></div>
+    </section>
+  </main>
+
+  <div id="eventModalBackdrop" class="event-modal-backdrop" hidden></div>
+  <section id="eventModal" class="event-modal" aria-hidden="true" role="dialog" aria-label="Etkinlik Detayi" data-i18n-aria-label="dashboard.modal.ariaLabel">
+    <button id="closeEventModal" class="close-event-modal" type="button" aria-label="Kapat" data-i18n-aria-label="common.close">&times;</button>
+    <img id="modalEventImage" class="modal-event-image" alt="Etkinlik gorseli">
+    <h2 id="modalEventTitle"></h2>
+    <p id="modalEventMeta" class="modal-meta"></p>
+    <p id="modalEventDesc" class="modal-desc"></p>
+    <p id="modalEventPurpose" class="modal-purpose"></p>
+    <div class="event-modal-actions">
+      <button id="registerEventBtn" class="register-event-btn" type="button" data-i18n="dashboard.actions.register">Kaydol</button>
+      <button id="unregisterEventBtn" class="unregister-event-btn" type="button" hidden data-i18n="dashboard.actions.unregister">Kaydi Sil</button>
+    </div>
+  </section>
+
+  <script type="module" src="js/modules/i18n/boot.js"></script>
+  <script type="module" src="js/pages/dashboard.js"></script>
+</body>
+</html>
+

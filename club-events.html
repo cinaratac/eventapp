@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etkinliklerim | EventApp</title>
+  <link rel="stylesheet" href="css/club-events.css">
+</head>
+<body data-i18n-page-title="page.clubEvents.title">
+  <header class="events-navbar">
+    <div class="brand-area">
+      <div class="logo">EventApp</div>
+      <p id="clubIdentity" class="identity-line" data-i18n="clubEvents.identityLoading">Kulup etkinlikleri yukleniyor...</p>
+    </div>
+    <div class="nav-actions">
+      <a href="club-create-event.html" class="new-link" data-i18n="clubEvents.newEventLink">Yeni Etkinlik</a>
+      <a href="club-dashboard.html" class="back-link" data-i18n="common.backToPanel">Panele Don</a>
+    </div>
+  </header>
+
+  <main class="events-main">
+    <section class="hero">
+      <h1 class="wave-float" data-i18n="clubEvents.hero.title">Etkinliklerim</h1>
+      <p class="wave-float delay" data-i18n="clubEvents.hero.subtitle">Aktif ve gecmis tum etkinliklerini buradan yonetebilirsin.</p>
+    </section>
+
+    <section class="event-section">
+      <div class="section-head">
+        <h2 data-i18n="clubEvents.activeSection.title">Devam Eden / Yaklasan Etkinlikler</h2>
+        <span id="activeCount" class="count-pill">0</span>
+      </div>
+      <div id="activeEventsGrid" class="events-grid"></div>
+    </section>
+
+    <section class="event-section">
+      <div class="section-head">
+        <h2 data-i18n="clubEvents.pastSection.title">Gecmis Etkinlikler</h2>
+        <span id="pastCount" class="count-pill muted">0</span>
+      </div>
+      <div id="pastEventsGrid" class="events-grid"></div>
+    </section>
+
+    <p id="eventsFeedback" class="feedback" hidden></p>
+  </main>
+
+  <div id="eventModalBackdrop" class="event-modal-backdrop" hidden></div>
+  <section id="eventModal" class="event-modal" aria-hidden="true" role="dialog" aria-label="Etkinlik Detayi" data-i18n-aria-label="clubEvents.modal.ariaLabel">
+    <button id="closeEventModal" class="close-event-modal" type="button" aria-label="Kapat" data-i18n-aria-label="common.close">&times;</button>
+    <img id="modalEventImage" class="modal-event-image" alt="Etkinlik gorseli">
+    <h2 id="modalEventTitle"></h2>
+    <p id="modalEventMeta" class="modal-meta"></p>
+    <p id="modalEventDesc" class="modal-desc"></p>
+    <p id="modalEventPurpose" class="modal-purpose"></p>
+    <div class="modal-actions">
+      <button id="viewStudentsBtn" type="button" class="modal-action secondary" data-i18n="clubEvents.modal.viewStudents">Ogrencileri Goruntule</button>
+      <button id="downloadStudentsBtn" type="button" class="modal-action secondary" data-i18n="clubEvents.modal.downloadExcel">Excel Indir</button>
+      <button id="scanQrBtn" type="button" class="modal-action secondary" data-i18n="clubEvents.modal.scanQr">QR Okut</button>
+      <button id="toggleRegistrationsBtn" type="button" class="modal-action danger" data-i18n="clubEvents.modal.stopRegistrations">Kayitlari Durdur</button>
+    </div>
+    <section id="qrScannerSection" class="qr-scanner-section" hidden>
+      <div class="qr-scanner-head">
+        <h3 data-i18n="clubEvents.modal.qrScannerTitle">QR Okutma</h3>
+        <button id="stopQrScanBtn" type="button" class="modal-action secondary" data-i18n="clubEvents.modal.stopScan">Taramayi Durdur</button>
+      </div>
+      <video id="qrScannerVideo" class="qr-scanner-video" autoplay playsinline muted></video>
+      <p id="qrScannerStatus" class="qr-scanner-status" data-i18n="clubEvents.modal.qrScannerHint">Kamerayi QR koda tut.</p>
+      <div class="qr-manual-row">
+        <input id="manualQrInput" type="text" class="qr-manual-input" data-i18n-placeholder="clubEvents.modal.manualQrPlaceholder" placeholder="QR metnini yapistir">
+        <button id="manualQrSubmitBtn" type="button" class="modal-action secondary" data-i18n="clubEvents.modal.manualQrSubmit">Kodu Isle</button>
+      </div>
+    </section>
+    <section id="studentsSection" class="students-section" hidden>
+      <div class="students-head">
+        <h3 data-i18n="clubEvents.modal.studentsTitle">Kayitli Ogrenciler</h3>
+        <span id="studentsCountPill" class="students-count-pill">0</span>
+      </div>
+      <div class="students-table-wrap">
+        <table class="students-table">
+          <thead>
+            <tr>
+              <th data-i18n="table.fullName">Ad Soyad</th>
+              <th data-i18n="table.email">E-posta</th>
+              <th data-i18n="table.phone">Telefon</th>
+              <th data-i18n="table.university">Universite</th>
+              <th data-i18n="table.department">Bolum</th>
+              <th data-i18n="table.registrationDate">Kayit Tarihi</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </div>
+      <p id="studentsEmptyState" class="students-empty" hidden data-i18n="clubEvents.modal.noStudents">Bu etkinlik icin henuz kayitli ogrenci yok.</p>
+    </section>
+  </section>
+
+  <script type="module" src="js/modules/i18n/boot.js"></script>
+  <script type="module" src="js/pages/club-events.js"></script>
+</body>
+</html>
+
