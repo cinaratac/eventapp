@@ -1,3 +1,11 @@
+<?php
+session_start();
+// Eğer kullanıcı giriş yapmamışsa veya rolü öğrenci değilse ana sayfaya (index.php) gönder
+if (!isset($_SESSION['kullanici_id']) || $_SESSION['rol'] !== 'student') {
+    header("Location: index.php");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -12,7 +20,8 @@
       <div class="logo">EventApp</div>
       <p id="studentIdentity" class="identity-line" data-i18n="studentAppointments.identityLoading">Kayitlar yukleniyor...</p>
     </div>
-    <a href="dashboard.html" class="back-link" data-i18n="common.backToPanel">Panele Don</a>
+    <a href="index.php" class="back-link" data-i18n="common.backToPanel">Panele Don</a>
+    <a href="logout.php" class="back-link" style="background-color: #f44336; margin-left: 10px;">Cikis Yap</a>
   </header>
 
   <main class="appointments-main">
@@ -58,8 +67,8 @@
     </section>
   </section>
 
-  <script type="module" src="js/modules/i18n/boot.js"></script>
-  <script type="module" src="js/pages/student-appointments.js"></script>
+ 
+
 </body>
 </html>
 
