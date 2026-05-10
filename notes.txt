@@ -1,0 +1,8 @@
+
+kullanıcı kayıt olduğunda otomatik giriş yapsın.
+info.html bağla
+etkinlik pop ve club info event html dosyalarını bağla 
+randevularımda etkinlikler gözükmüyor
+ingilizce sayfası gözükmüyor 
+kaydı sil var etkinliklere 
+kulüple giriş yaptığında etkinliklerinin öğrenci bilgilerini excel halinde indirebilir öğrenci isimerini listeleyebilir . qr oku kayıtları durdur.

@@ -405,10 +405,7 @@ function setupLoginModal() {
     }
   });
 
-  emailAuthForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    await handleEmailAuth("login");
-  });
+ 
 
   emailRegisterButton.addEventListener("click", async () => {
     await handleEmailAuth("register");

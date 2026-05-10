@@ -19,8 +19,21 @@ if (isset($_POST['kayit_ol'])) {
             'password' => $hashed_password,
             'role' => $role
         ]);
-        $mesaj = "<div style='background-color:#4CAF50; color:white; padding:10px; text-align:center; border-radius:8px; margin-bottom:15px; font-size:14px;'>🎉 Kayıt başarılı! Şimdi giriş yapabilirsiniz.</div>";
-    } catch(PDOException $e) {
+        
+        // 1. KAYIT BAŞARILI, OTOMATİK OTURUM AÇ: (PDO kullanarak ID'yi alıyoruz)
+        $_SESSION['kullanici_id'] = $db->lastInsertId();
+        $_SESSION['rol'] = $role;
+        
+       
+        if ($role == 'student') {
+            header("Location: info.php");
+            exit;
+        } else {
+            header("Location: club_info.php");
+            exit;
+        }
+
+    }catch(PDOException $e) {
         if ($e->getCode() == 23000) {
             $mesaj = "<div style='background-color:#ff9800; color:white; padding:10px; text-align:center; border-radius:8px; margin-bottom:15px; font-size:14px;'>⚠️ Bu e-posta adresi zaten kullanımda!</div>";
         } else {
